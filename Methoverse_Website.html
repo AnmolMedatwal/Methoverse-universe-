@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Methoverse — Feel the Divine. Live the Story.</title>
+<meta name="description" content="India's first original anime-style animation universe rooted in Indian mythology. Built for a global audience. Meet Rana — the force of cosmic balance.">
+<meta property="og:title" content="Methoverse — India's First Original Animation Universe"/>
+<meta property="og:description" content="Feel the Divine. Live the Story. India's mythology is finally getting the cinematic stage it deserves."/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --gold:#C9A84C;
+  --gold2:#E8C97A;
+  --gold3:#8B6914;
+  --deep:#0A0705;
+  --dark:#100D08;
+  --mid:#1A1508;
+  --text:#F2E8D0;
+  --muted:#9A8A6A;
+  --border:rgba(201,168,76,0.2);
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--deep);
+  color:var(--text);
+  font-family:'Crimson Pro',serif;
+  overflow-x:hidden;
+}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,7,5,0.95);
+  border-bottom:1px solid var(--border);
+  padding:14px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+  font-family:'Cinzel Decorative',serif;
+  font-size:16px;color:var(--gold);letter-spacing:3px;
+}
+.nav-links{display:flex;gap:24px;}
+.nav-links a{
+  font-family:'Cinzel',serif;font-size:10px;
+  letter-spacing:2px;color:var(--muted);
+  text-decoration:none;transition:color .2s;
+}
+.nav-links a:hover{color:var(--gold);}
+
+@media(max-width:600px){
+  nav{padding:12px 20px;}
+  .nav-links{display:none;}
+}
+
+/* ===== HERO ===== */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:100px 40px 80px;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%,rgba(201,168,76,0.08),transparent),
+    radial-gradient(ellipse 40% 40% at 20% 80%,rgba(139,26,26,0.08),transparent),
+    var(--deep);
+  position:relative;overflow:hidden;
+}
+
+/* Animated background chakra */
+.bg-chakra{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:600px;height:600px;
+  opacity:0.04;pointer-events:none;
+  animation:slowspin 40s linear infinite;
+}
+@keyframes slowspin{from{transform:translate(-50%,-50%) rotate(0deg);}to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+.hero-eyebrow{
+  font-family:'Cinzel',serif;font-size:10px;
+  letter-spacing:5px;color:var(--gold3);
+  border:1px solid rgba(201,168,76,0.2);
+  padding:6px 20px;border-radius:2px;
+  margin-bottom:32px;
+  animation:fadeUp .8s ease both;
+}
+.hero-logo{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(40px,9vw,96px);
+  font-weight:900;color:var(--gold);
+  letter-spacing:6px;line-height:1;
+  margin-bottom:10px;
+  text-shadow:0 0 80px rgba(201,168,76,0.25);
+  animation:fadeUp .8s ease 0.1s both;
+}
+.hero-sub{
+  font-family:'Cinzel',serif;font-size:11px;
+  letter-spacing:6px;color:var(--muted);
+  margin-bottom:32px;
+  animation:fadeUp .8s ease 0.2s both;
+}
+.hero-tagline{
+  font-size:clamp(17px,3vw,24px);font-style:italic;
+  color:var(--text);max-width:580px;line-height:1.8;
+  margin-bottom:48px;
+  animation:fadeUp .8s ease 0.3s both;
+}
+.hero-tagline em{color:var(--gold);font-style:normal;}
+
+.divider{
+  display:flex;align-items:center;gap:12px;
+  width:100%;max-width:400px;margin:0 auto 40px;
+  animation:fadeUp .8s ease 0.35s both;
+}
+.divider::before,.divider::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold3),transparent);
+}
+.div-sym{color:var(--gold);font-size:12px;letter-spacing:4px;}
+
+.stat-row{
+  display:flex;gap:40px;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp .8s ease 0.4s both;
+}
+.stat{text-align:center;}
+.stat-num{
+  font-family:'Cinzel',serif;font-size:clamp(22px,4vw,36px);
+  font-weight:700;color:var(--gold);display:block;
+}
+.stat-lbl{font-size:11px;letter-spacing:2px;color:var(--muted);}
+
+.hero-cta{
+  margin-top:48px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp .8s ease 0.5s both;
+}
+.btn-primary{
+  font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;
+  padding:14px 32px;background:var(--gold);color:var(--deep);
+  border:none;border-radius:3px;cursor:pointer;
+  transition:all .2s;text-decoration:none;
+}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);}
+.btn-secondary{
+  font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;
+  padding:14px 32px;background:transparent;color:var(--gold);
+  border:1px solid var(--border);border-radius:3px;cursor:pointer;
+  transition:all .2s;text-decoration:none;
+}
+.btn-secondary:hover{background:rgba(201,168,76,0.08);border-color:var(--gold);}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ===== SECTION BASE ===== */
+.section{padding:80px 40px;max-width:960px;margin:0 auto;}
+@media(max-width:600px){.section{padding:60px 20px;}}
+
+.sec-eyebrow{
+  font-family:'Cinzel',serif;font-size:9px;
+  letter-spacing:5px;color:var(--gold3);
+  text-transform:uppercase;margin-bottom:12px;
+}
+.sec-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(22px,4vw,38px);
+  font-weight:700;color:var(--gold);
+  line-height:1.2;margin-bottom:20px;
+}
+.sec-body{
+  font-size:17px;color:var(--text);
+  line-height:1.8;margin-bottom:32px;
+  max-width:720px;
+}
+
+/* ===== PROBLEM ===== */
+#problem{
+  background:linear-gradient(180deg,var(--deep),var(--dark));
+  padding:80px 0;
+}
+.problem-inner{
+  max-width:960px;margin:0 auto;
+  padding:0 40px;text-align:center;
+}
+.gap-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;margin-top:40px;
+}
+.gap-card{
+  border:1px solid var(--border);
+  background:rgba(201,168,76,0.03);
+  padding:24px 20px;border-radius:4px;
+  text-align:left;position:relative;
+}
+.gap-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold3),transparent);
+}
+.gap-icon{font-size:24px;margin-bottom:10px;}
+.gap-title{
+  font-family:'Cinzel',serif;font-size:12px;
+  color:var(--gold);margin-bottom:8px;letter-spacing:1px;
+}
+.gap-text{font-size:14px;color:var(--muted);line-height:1.6;}
+
+/* ===== CHARACTERS ===== */
+#characters{background:var(--deep);padding:80px 0;}
+.chars-inner{max-width:960px;margin:0 auto;padding:0 40px;text-align:center;}
+.char-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;margin-top:40px;
+}
+.char-card{
+  border:1px solid var(--border);
+  background:linear-gradient(160deg,rgba(26,15,8,0.9),rgba(10,7,5,0.95));
+  border-radius:6px;overflow:hidden;
+  transition:transform .3s,border-color .3s;
+}
+.char-card:hover{transform:translateY(-4px);border-color:rgba(201,168,76,0.5);}
+.char-banner{
+  height:100px;display:flex;align-items:center;
+  justify-content:center;font-size:48px;
+  background:rgba(201,168,76,0.05);
+}
+.char-body{padding:16px;}
+.char-name{
+  font-family:'Cinzel Decorative',serif;
+  font-size:15px;color:var(--gold);margin-bottom:3px;
+}
+.char-role{
+  font-family:'Cinzel',serif;font-size:8px;
+  letter-spacing:3px;color:var(--muted);margin-bottom:10px;
+}
+.char-desc{font-size:13px;color:var(--text);line-height:1.6;}
+
+/* ===== VISION ===== */
+#vision{
+  background:var(--mid);
+  padding:80px 0;text-align:center;
+}
+.vision-inner{max-width:760px;margin:0 auto;padding:0 40px;}
+.vision-quote{
+  font-size:clamp(18px,3vw,26px);
+  font-style:italic;color:var(--text);
+  line-height:1.8;margin:32px 0;
+}
+.vision-quote em{color:var(--gold);font-style:normal;}
+
+.vision-cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:16px;margin-top:40px;text-align:left;
+}
+.vision-card{
+  padding:20px 16px;
+  border:1px solid var(--border);
+  border-radius:4px;background:rgba(0,0,0,0.3);
+}
+.vision-card-title{
+  font-family:'Cinzel',serif;font-size:11px;
+  color:var(--gold);margin-bottom:8px;letter-spacing:1px;
+}
+.vision-card-text{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* ===== MARKET ===== */
+#market{background:var(--deep);padding:80px 0;text-align:center;}
+.market-inner{max-width:960px;margin:0 auto;padding:0 40px;}
+.market-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:16px;margin-top:40px;
+}
+.market-box{
+  border:1px solid var(--border);
+  background:rgba(201,168,76,0.03);
+  padding:24px 16px;border-radius:4px;
+}
+.market-num{
+  font-family:'Cinzel',serif;
+  font-size:clamp(20px,3vw,30px);
+  font-weight:700;color:var(--gold);
+  display:block;margin-bottom:8px;
+}
+.market-lbl{font-size:12px;color:var(--muted);line-height:1.5;}
+
+/* ===== CONTACT / INVEST ===== */
+#contact{
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 50%,rgba(201,168,76,0.06),transparent),
+    var(--dark);
+  padding:100px 0;text-align:center;
+}
+.contact-inner{max-width:640px;margin:0 auto;padding:0 40px;}
+.contact-box{
+  border:1px solid rgba(201,168,76,0.3);
+  background:rgba(201,168,76,0.04);
+  padding:48px 40px;border-radius:6px;
+  margin-top:32px;
+}
+.contact-amount{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(36px,6vw,60px);
+  color:var(--gold);margin-bottom:8px;
+  text-shadow:0 0 40px rgba(201,168,76,0.2);
+}
+.contact-label{
+  font-family:'Cinzel',serif;font-size:11px;
+  letter-spacing:3px;color:var(--muted);margin-bottom:32px;
+}
+.contact-email{
+  font-family:'Cinzel',serif;font-size:13px;
+  letter-spacing:2px;color:var(--gold3);
+  margin-top:24px;
+}
+.contact-email a{color:var(--gold);text-decoration:none;}
+.contact-email a:hover{text-decoration:underline;}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--deep);
+  border-top:1px solid var(--border);
+  padding:32px 40px;text-align:center;
+}
+.footer-logo{
+  font-family:'Cinzel Decorative',serif;
+  font-size:18px;color:var(--gold);letter-spacing:4px;
+  margin-bottom:8px;
+}
+.footer-tagline{
+  font-family:'Cinzel',serif;font-size:9px;
+  letter-spacing:4px;color:var(--muted);margin-bottom:16px;
+}
+.footer-copy{
+  font-size:11px;color:var(--muted);opacity:0.5;
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity 0.7s ease,transform 0.7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">METHOVERSE</div>
+  <div class="nav-links">
+    <a href="#problem">The Gap</a>
+    <a href="#characters">Universe</a>
+    <a href="#vision">Vision</a>
+    <a href="#market">Market</a>
+    <a href="#contact">Invest</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <svg class="bg-chakra" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="180" fill="none" stroke="#C9A84C" stroke-width="1"/>
+    <circle cx="200" cy="200" r="140" fill="none" stroke="#C9A84C" stroke-width="1"/>
+    <g stroke="#C9A84C" stroke-width="0.8">
+      <line x1="200" y1="20" x2="200" y2="380"/>
+      <line x1="20" y1="200" x2="380" y2="200"/>
+      <line x1="73" y1="73" x2="327" y2="327"/>
+      <line x1="327" y1="73" x2="73" y2="327"/>
+    </g>
+    <circle cx="200" cy="200" r="60" fill="none" stroke="#C9A84C" stroke-width="1"/>
+    <path d="M175 230 L175 170 L200 195 L225 170 L225 230" fill="none" stroke="#C9A84C" stroke-width="2"/>
+    <circle cx="200" cy="200" r="20" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+    <circle cx="200" cy="200" r="8" fill="#C9A84C"/>
+  </svg>
+
+  <div class="hero-eyebrow">India's First Original Animation Universe — Est. 2025</div>
+  <div class="hero-logo">METHOVERSE</div>
+  <div class="hero-sub">Where Mythology Meets the Modern World</div>
+
+  <div class="divider"><span class="div-sym">— ❖ —</span></div>
+
+  <div class="hero-tagline">
+    "India has given the world its oldest stories.<br>
+    It is time the world <em>watches</em> them."
+  </div>
+
+  <div class="stat-row">
+    <div class="stat">
+      <span class="stat-num">$450B+</span>
+      <span class="stat-lbl">Global Animation Market</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">$1.6B</span>
+      <span class="stat-lbl">India Anime Market</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">0</span>
+      <span class="stat-lbl">Global Indian IPs</span>
+    </div>
+  </div>
+
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Partner With Us</a>
+    <a href="#characters" class="btn-secondary">Meet the Universe</a>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="problem-inner">
+    <div class="reveal">
+      <div class="sec-eyebrow">The Problem</div>
+      <div class="sec-title">A Civilization Without Its Own Stage</div>
+      <div class="sec-body" style="margin:0 auto;">
+        India is the birthplace of Mahabharata, Ramayana, the Bhagavad Gita — stories that shaped human civilization for 5,000 years. Yet today, India's youth watches Japanese anime, American superhero films, and Korean dramas. The richest story archive on earth has no global animated voice.
+      </div>
+    </div>
+    <div class="gap-grid reveal">
+      <div class="gap-card">
+        <div class="gap-icon">📺</div>
+        <div class="gap-title">Massive Consumption</div>
+        <div class="gap-text">India is the world's fastest-growing anime market — $1.6B in 2024, growing at 13.4% annually. Indian youth consume anime but have nothing Indian to consume.</div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-icon">🪆</div>
+        <div class="gap-title">Zero Original IP</div>
+        <div class="gap-text">India has 90,000+ animation professionals. They build worlds for Marvel and Netflix — then hand the IP back. India gets the invoice. The world gets the empire.</div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-icon">📜</div>
+        <div class="gap-title">Outdated Presentation</div>
+        <div class="gap-text">Existing mythology content is designed for older generations. Modern youth finds it slow, dated, and disconnected from their world.</div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-icon">🌍</div>
+        <div class="gap-title">Global Blind Spot</div>
+        <div class="gap-text">The world knows Greek myths through Hollywood, Japanese lore through anime. Indian mythology — the deepest of all — remains invisible globally.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHARACTERS -->
+<section id="characters">
+  <div class="chars-inner">
+    <div class="reveal">
+      <div class="sec-eyebrow">The Universe</div>
+      <div class="sec-title">Meet the Characters</div>
+      <div class="sec-body" style="margin:0 auto;">
+        Original characters rooted in mythology — designed for global audiences, built for franchise scale. Each character is an independent IP asset with their own story arc, merchandise potential, and fanbase.
+      </div>
+    </div>
+    <div class="char-grid reveal">
+      <div class="char-card">
+        <div class="char-banner">⚖️</div>
+        <div class="char-body">
+          <div class="char-name">Rana</div>
+          <div class="char-role">The Equilibrium</div>
+          <div class="char-desc">Neither god nor demon — a living force of cosmic balance. Inspired by Krishna's philosophy of detached action. India's answer to a global protagonist.</div>
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="char-banner">🌊</div>
+        <div class="char-body">
+          <div class="char-name">Nyra</div>
+          <div class="char-role">The Dissolution</div>
+          <div class="char-desc">A warrior-sage born from a dying star. She destroys what must end so life can begin again. Cold, brilliant, ruthless with purpose.</div>
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="char-banner">📖</div>
+        <div class="char-body">
+          <div class="char-name">Veda</div>
+          <div class="char-role">The Infinite Scholar</div>
+          <div class="char-desc">An ancient consciousness in the ruins of a forgotten library. Knows all that was — not what will be. Wisdom wrapped in riddles and humor.</div>
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="char-banner">🔥</div>
+        <div class="char-body">
+          <div class="char-name">Krath</div>
+          <div class="char-role">The Justified Darkness</div>
+          <div class="char-desc">Not evil — betrayed. Once a guardian of humanity, abandoned by gods. His logic is flawless. His pain is real. The audience is divided.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+  <div class="vision-inner">
+    <div class="reveal">
+      <div class="sec-eyebrow">Our Vision</div>
+      <div class="sec-title">Not Content.<br>A Universe.</div>
+      <div class="vision-quote">
+        "We are not making mythology content.<br>
+        We are building India's answer to Marvel —<br>
+        a connected story universe that <em>owns its IP</em><br>
+        and scales across every screen on earth."
+      </div>
+    </div>
+    <div class="vision-cards reveal">
+      <div class="vision-card">
+        <div class="vision-card-title">Phase 1 — Prove</div>
+        <div class="vision-card-text">AI teaser. Character universe. 10K audience. Seed funding. Copyright protection. All within 6 months.</div>
+      </div>
+      <div class="vision-card">
+        <div class="vision-card-title">Phase 2 — Build</div>
+        <div class="vision-card-text">6-episode mini-series. Indian OTT deal. 100K audience. First merchandise. Pre-Series A raise.</div>
+      </div>
+      <div class="vision-card">
+        <div class="vision-card-title">Phase 3 — Scale</div>
+        <div class="vision-card-text">Netflix. Crunchyroll. Mobile game. International licensing. 1M+ audience. Franchise level IP.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section id="market">
+  <div class="market-inner">
+    <div class="reveal">
+      <div class="sec-eyebrow">Market Opportunity</div>
+      <div class="sec-title">The Window Is Open Right Now</div>
+      <div class="sec-body" style="margin:0 auto;">
+        Three forces converging simultaneously — India's largest ever youth digital audience, global anime at all-time high demand, and the Indian government actively funding the AVGC sector through WAVEX and AVGC-XR policy.
+      </div>
+    </div>
+    <div class="market-grid reveal">
+      <div class="market-box">
+        <span class="market-num">$450B+</span>
+        <span class="market-lbl">Global animation market size</span>
+      </div>
+      <div class="market-box">
+        <span class="market-num">$35B</span>
+        <span class="market-lbl">Global anime market — 50%+ Netflix users watch it</span>
+      </div>
+      <div class="market-box">
+        <span class="market-num">13.4%</span>
+        <span class="market-lbl">India anime CAGR 2024–2030 — fastest on earth</span>
+      </div>
+      <div class="market-box">
+        <span class="market-num">$14.7B</span>
+        <span class="market-lbl">India animation market projected by 2030</span>
+      </div>
+      <div class="market-box">
+        <span class="market-num">$54B</span>
+        <span class="market-lbl">Marvel franchise value — built from one character</span>
+      </div>
+      <div class="market-box">
+        <span class="market-num">0</span>
+        <span class="market-lbl">Globally recognized original Indian animation IPs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / INVEST -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="sec-eyebrow">Partner With Us</div>
+      <div class="sec-title">Join the Beginning<br>of Something Historic</div>
+      <div class="sec-body" style="margin:0 auto;text-align:center;">
+        We are seeking strategic partners, investors, and collaborators who believe in the power of Indian stories and the scale of this opportunity.
+      </div>
+    </div>
+    <div class="contact-box reveal">
+      <div class="contact-amount">₹10 – 25L</div>
+      <div class="contact-label">Seed Round — Pre-Series A — 2025</div>
+      <div style="font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:24px;">
+        Character production · Content pipeline · IP protection · First team hires
+      </div>
+      <a href="mailto:medatwalanmol11@gmail.com" class="btn-primary">Get in Touch</a>
+      <div class="contact-email" style="margin-top:24px;">
+        📧 <a href="mailto:medatwalanmol11@gmail.com">medatwalanmol11@gmail.com</a>
+      </div>
+    </div>
+    <div style="margin-top:40px;font-size:clamp(15px,2vw,20px);font-style:italic;color:var(--muted);line-height:1.8;text-align:center;" class="reveal">
+      "Marvel was acquired by Disney for $4 billion.<br>
+      It started with comic books and a vision.<br>
+      <em style="color:var(--gold);">Methoverse starts with 5,000 years of stories<br>and a generation ready to hear them."</em>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">METHOVERSE</div>
+  <div class="footer-tagline">Feel the Divine. Live the Story.</div>
+  <div style="display:flex;gap:16px;justify-content:center;margin-bottom:16px;flex-wrap:wrap;">
+    <a href="mailto:medatwalanmol11@gmail.com" style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-decoration:none;">medatwalanmol11@gmail.com</a>
+  </div>
+  <div class="footer-copy">© 2025 Methoverse Entertainment. All rights reserved. · India</div>
+  <div style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--muted);opacity:0.4;margin-top:8px;">॥ DHARMA · SHAKTI · GYAN ॥</div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.1});
+reveals.forEach(r => observer.observe(r));
+</script>
+
+</body>
+</html>
